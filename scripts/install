@@ -58,6 +58,7 @@ ynh_systemctl --service=$app --action="start"
 ynh_script_progression "Creating admin user..."
 
 pushd $install_dir
+	ynh_hide_warnings ynh_exec_as_app ./server/cli.js migrate
 	ynh_hide_warnings ynh_exec_as_app ./server/cli.js users create $admin_mail "$password" admin --config ./config.json
 popd
 
