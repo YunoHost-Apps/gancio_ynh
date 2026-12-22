@@ -61,7 +61,7 @@ pushd $install_dir
 	ynh_hide_warnings ynh_exec_as_app ./server/cli.js migrate
 	ynh_hide_warnings ynh_exec_as_app ./server/cli.js users create $admin_mail "$password" admin --config ./config.json
 	# set system email : values passed from cli are not shown in webui !!!!
-	ynh_exec_as_app ./server/cli.js settings set smtp '{"auth":{"user":"$app@$domain","pass":"$mail_pwd"},"host":"$domain","port":587,"secure":false,"ignoreTLS":false,"requireTLS":true}'
+	ynh_exec_as_app ./server/cli.js settings set smtp '{"auth":{"user":"'"$app@$domain"'","pass":"'"$mail_pwd"'"},"host":"'"$domain"'","port":587,"secure":false,"ignoreTLS":false,"requireTLS":true}'
 	# set admin_mail
 	#ynh_hide_warnings ynh_exec_as_app ./server/cli.js settings set admin_email '$admin_mail'
 popd
