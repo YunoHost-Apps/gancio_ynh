@@ -6,7 +6,7 @@ name = "Gancio"
 description.en = "Shared agenda for local communities, federated with the fediverse"
 description.fr = "Agenda partagé pour les communautés locales, fédéré avec le fédiverse"
 
-version = "1.28.2~ynh2"
+version = "1.28.2~ynh3"
 
 maintainers = ["Lapineige"]
 
@@ -76,6 +76,17 @@ ram.runtime = "50M"
         
         [resources.permissions]
         main.url = "/"
+	    api.url = "/api"
+	    api.allowed = "visitors"
+	    api.auth_header = false
+	    api.show_tile = false
+	    api.protected = true
+
+	    oauth.url = "/oauth"
+	    oauth.allowed = "visitors"
+	    oauth.auth_header = false
+	    oauth.show_tile = false
+	    oauth.protected = true		
     
         [resources.ports]
 
