@@ -76,7 +76,17 @@ ram.runtime = "50M"
         
         [resources.permissions]
         main.url = "/"
-	    main.auth_header = false
+	    api.url = "/api"
+	    api.allowed = "visitors"
+	    api.auth_header = false
+	    api.show_tile = false
+	    api.protected = true
+
+	    oauth.url = "/oauth"
+	    oauth.allowed = "visitors"
+	    oauth.auth_header = false
+	    oauth.show_tile = false
+	    oauth.protected = true		
     
         [resources.ports]
 
